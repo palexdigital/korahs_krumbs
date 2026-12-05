@@ -1,0 +1,1785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Korah’s Krumbs — Krumbs you’ll keep kraving</title>
+  <meta name="description" content="Korah’s Krumbs (@korahs_krumbs) in Johannesburg — cinnamon buns, brownies, cake trays, crepe cups, refreshers, milkshakes, custom cakes & platters." />
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #F6F1EE;
+      --bg-grid: #FAF7F5;
+      --grid-line: rgba(122, 92, 122, 0.16);
+      --plum: #7A5C7A;
+      --plum-dark: #5C425C;
+      --lilac-band: #DDD0EE;
+      --coral-band: #F08A60;
+      --butter: #F8DF8A;
+      --charcoal: #1F1D1E;
+      --ink-soft: #3D383A;
+      --white: #FFFFFF;
+      --border-dark: 2px solid #1F1D1E;
+      --shadow-hard: 4px 4px 0px #1F1D1E;
+      --shadow-sm: 2.5px 2.5px 0px #1F1D1E;
+      --radius-card: 18px;
+      --radius-pill: 999px;
+      --font-display: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-cream);
+      color: var(--charcoal);
+      font-family: var(--font-sans);
+      overflow-x: hidden;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg-cream);
+      color: var(--charcoal);
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    img, video {
+      display: block;
+      max-width: 100%;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Grid & Surface Helpers */
+    .grid-surface {
+      background-color: var(--bg-grid);
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding-inline: 24px;
+    }
+
+    /* Pill Buttons matching screenshot */
+    .btn-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 26px;
+      border-radius: var(--radius-pill);
+      border: var(--border-dark);
+      box-shadow: var(--shadow-sm);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    }
+
+    .btn-pill:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0px #1F1D1E;
+    }
+
+    .btn-pill:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px #1F1D1E;
+    }
+
+    .btn-charcoal {
+      background-color: var(--charcoal);
+      color: var(--white);
+    }
+
+    .btn-plum {
+      background-color: var(--plum);
+      color: var(--white);
+    }
+
+    .btn-butter {
+      background-color: var(--butter);
+      color: var(--charcoal);
+    }
+
+    .btn-white {
+      background-color: var(--white);
+      color: var(--charcoal);
+    }
+
+    /* Header / Top Bar */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: var(--bg-cream);
+      border-bottom: 1.5px solid rgba(31, 29, 30, 0.12);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 70px;
+      padding-block: 10px;
+      gap: 20px;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo-img {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: var(--border-dark);
+      background: var(--white);
+    }
+
+    .brand-wordmark {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 700;
+      font-size: 1.65rem;
+      line-height: 1;
+      color: var(--plum);
+      letter-spacing: -0.01em;
+    }
+
+    .nav-group {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      list-style: none;
+    }
+
+    .nav-link {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--charcoal);
+      padding-block: 4px;
+      border-bottom: 2px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--plum);
+      border-bottom-color: var(--plum);
+    }
+
+    .header-icons {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1.5px solid var(--charcoal);
+      background: var(--white);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      background: var(--butter);
+      transform: translateY(-1px);
+    }
+
+    .mobile-toggle {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: var(--border-dark);
+      background: var(--white);
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+    }
+
+    .mobile-drawer {
+      display: none;
+      background: var(--bg-cream);
+      border-bottom: var(--border-dark);
+      padding: 18px 24px 24px;
+    }
+
+    .mobile-drawer.open {
+      display: block;
+    }
+
+    .mobile-nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .mobile-nav-list a {
+      display: block;
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 6px 0;
+    }
+
+    /* Hero Section */
+    .hero-section {
+      position: relative;
+      padding: 52px 0 64px;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr 1fr;
+      align-items: center;
+      gap: 28px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-center {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .hero-kicker {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--charcoal);
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 700;
+      font-size: clamp(2.6rem, 5.2vw, 4.1rem);
+      line-height: 0.98;
+      color: var(--plum);
+      text-shadow: 2px 2px 0px rgba(255, 255, 255, 0.9);
+    }
+
+    .hero-sub {
+      max-width: 390px;
+      font-size: 0.88rem;
+      color: var(--ink-soft);
+      font-weight: 500;
+    }
+
+    .media-frame {
+      position: relative;
+      border-radius: var(--radius-card);
+      border: var(--border-dark);
+      box-shadow: var(--shadow-hard);
+      overflow: hidden;
+      background: var(--white);
+      aspect-ratio: 4 / 3;
+    }
+
+    .media-frame img,
+    .media-frame video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .media-placeholder {
+      width: 100%;
+      height: 100%;
+      min-height: 170px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 16px;
+      text-align: center;
+      background: linear-gradient(135deg, #F6F1EE 0%, #ECE1F5 100%);
+      color: var(--charcoal);
+    }
+
+    .media-placeholder-badge {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: var(--butter);
+      border: 1.5px solid var(--charcoal);
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+    }
+
+    .media-placeholder-title {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--plum);
+    }
+
+    .media-placeholder-sub {
+      font-size: 0.74rem;
+      color: var(--ink-soft);
+    }
+
+    /* Decorative stickers like screenshot */
+    .sticker {
+      position: absolute;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .sticker-top-left {
+      top: 12px;
+      left: 22%;
+      width: 84px;
+      height: 84px;
+      transform: rotate(-10deg);
+    }
+
+    .sticker-bottom-right {
+      bottom: 14px;
+      right: 4%;
+      width: 96px;
+      height: 96px;
+      transform: rotate(8deg);
+    }
+
+    /* Curved Marquee Ribbon */
+    .marquee-ribbon {
+      background: var(--lilac-band);
+      border-top: var(--border-dark);
+      border-bottom: var(--border-dark);
+      padding: 12px 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .marquee-track {
+      display: inline-flex;
+      align-items: center;
+      gap: 28px;
+      animation: marqueeScroll 24s linear infinite;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--charcoal);
+    }
+
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Section 2: Shortcut / Core Offerings (Grid Left, Lilac Right) */
+    .split-section {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      border-bottom: var(--border-dark);
+    }
+
+    .split-left {
+      padding: 56px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .section-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--charcoal);
+    }
+
+    .split-copy {
+      max-width: 360px;
+      font-size: 0.9rem;
+      color: var(--ink-soft);
+    }
+
+    .split-right-lilac {
+      background-color: var(--lilac-band);
+      border-left: var(--border-dark);
+      padding: 48px 36px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      position: relative;
+    }
+
+    .featured-showcase-box {
+      width: 100%;
+      max-width: 440px;
+      border-radius: var(--radius-card);
+      border: var(--border-dark);
+      box-shadow: var(--shadow-hard);
+      overflow: hidden;
+      background: var(--white);
+      aspect-ratio: 4 / 3;
+    }
+
+    /* Section 3: Why Choose Us (Grid Left, Lilac Right) */
+    .pillars-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      width: 100%;
+      max-width: 560px;
+      margin: 8px 0;
+    }
+
+    .pillar-card {
+      background: var(--white);
+      border: var(--border-dark);
+      border-radius: 16px;
+      box-shadow: var(--shadow-sm);
+      padding: 16px 12px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pillar-title {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--charcoal);
+    }
+
+    .pillar-desc {
+      font-size: 0.76rem;
+      color: var(--ink-soft);
+      line-height: 1.4;
+    }
+
+    .menu-mini-board {
+      width: 100%;
+      max-width: 540px;
+      background: var(--bg-grid);
+      border: var(--border-dark);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-hard);
+      padding: 20px 22px;
+    }
+
+    .menu-mini-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1.5px dashed rgba(31, 29, 30, 0.25);
+    }
+
+    .menu-mini-title {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--plum);
+    }
+
+    .category-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .tab-btn {
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--charcoal);
+      background: var(--white);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .tab-btn.active {
+      background: var(--plum);
+      color: var(--white);
+    }
+
+    .price-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      font-size: 0.85rem;
+      padding-bottom: 6px;
+      border-bottom: 1px solid rgba(31, 29, 30, 0.08);
+    }
+
+    .price-item-name {
+      font-weight: 600;
+      color: var(--charcoal);
+    }
+
+    .price-item-note {
+      font-size: 0.75rem;
+      color: var(--ink-soft);
+      display: block;
+    }
+
+    .price-val {
+      font-weight: 700;
+      color: var(--plum-dark);
+      white-space: nowrap;
+    }
+
+    /* Section 4: Recipes / Platters & Custom Creations (Grid Left, Lilac Right) */
+    .carousel-box {
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .carousel-stage {
+      position: relative;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .carousel-arrow {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: var(--border-dark);
+      background: var(--white);
+      box-shadow: var(--shadow-sm);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .carousel-arrow:hover {
+      background: var(--butter);
+    }
+
+    .carousel-card {
+      flex: 1;
+      background: var(--white);
+      border: var(--border-dark);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-hard);
+      overflow: hidden;
+    }
+
+    .carousel-media {
+      aspect-ratio: 4 / 3;
+      width: 100%;
+      background: var(--bg-cream);
+    }
+
+    .carousel-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .carousel-caption {
+      padding: 14px 16px;
+    }
+
+    .carousel-caption h3 {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      color: var(--plum);
+      margin-bottom: 4px;
+    }
+
+    .carousel-caption p {
+      font-size: 0.82rem;
+      color: var(--ink-soft);
+    }
+
+    /* Section 5: Testimonials / Sweet Words Band */
+    .testimonials-band {
+      background: var(--lilac-band);
+      border-bottom: var(--border-dark);
+      padding: 54px 0;
+    }
+
+    .band-heading {
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--charcoal);
+      margin-bottom: 28px;
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      align-items: center;
+    }
+
+    .review-card {
+      background: var(--white);
+      border: var(--border-dark);
+      border-radius: 16px;
+      box-shadow: var(--shadow-hard);
+      padding: 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .review-card.featured-review {
+      transform: scale(1.03);
+    }
+
+    .review-quote {
+      font-size: 0.82rem;
+      color: var(--ink-soft);
+      line-height: 1.5;
+    }
+
+    .review-author {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--charcoal);
+    }
+
+    .review-stars {
+      color: #E09F1F;
+      font-size: 0.85rem;
+      letter-spacing: 2px;
+    }
+
+    /* Section 6: Coral Social & Creations Band */
+    .coral-band {
+      background: var(--coral-band);
+      border-bottom: var(--border-dark);
+      padding: 52px 0;
+    }
+
+    .coral-band .band-heading {
+      color: var(--charcoal);
+    }
+
+    .social-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .social-tile {
+      aspect-ratio: 1 / 1;
+      border-radius: 16px;
+      border: var(--border-dark);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      background: var(--white);
+      position: relative;
+    }
+
+    .social-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .social-cta-wrap {
+      text-align: center;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--bg-cream);
+      padding: 48px 0 24px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1.2fr;
+      gap: 32px;
+      align-items: start;
+      padding-bottom: 32px;
+      border-bottom: 1.5px solid rgba(31, 29, 30, 0.14);
+    }
+
+    .footer-socials {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .footer-nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .footer-nav-list a {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--charcoal);
+    }
+
+    .footer-nav-list a:hover {
+      color: var(--plum);
+    }
+
+    .newsletter-box {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .newsletter-label {
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .newsletter-input {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1.5px solid var(--charcoal);
+      background: var(--white);
+      font-size: 0.82rem;
+    }
+
+    .form-status {
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    .form-status.success {
+      color: #1F6E3A;
+    }
+
+    .form-status.error {
+      color: #A61C1C;
+    }
+
+    .footer-bottom-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 18px;
+      font-size: 0.78rem;
+      color: var(--ink-soft);
+    }
+
+    .palex-credit {
+      font-weight: 600;
+      color: var(--charcoal);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .palex-credit:hover {
+      color: var(--plum);
+    }
+
+    /* Sub-page Views */
+    .subpage-hero {
+      padding: 46px 0 32px;
+      border-bottom: var(--border-dark);
+    }
+
+    .subpage-title {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(2.1rem, 4vw, 3.1rem);
+      color: var(--plum);
+      line-height: 1.05;
+      margin: 8px 0 12px;
+    }
+
+    .subpage-body {
+      padding: 44px 0 64px;
+    }
+
+    .info-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .surface-card {
+      background: var(--white);
+      border: var(--border-dark);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-hard);
+      padding: 24px;
+    }
+
+    .surface-card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      color: var(--plum);
+      margin-bottom: 10px;
+    }
+
+    .enquiry-form {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-field.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-field label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .form-field input,
+    .form-field select,
+    .form-field textarea {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--charcoal);
+      background: var(--bg-grid);
+      font-size: 0.88rem;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 960px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .split-section {
+        grid-template-columns: 1fr;
+      }
+
+      .split-right-lilac {
+        border-left: none;
+        border-top: var(--border-dark);
+      }
+
+      .testimonials-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .review-card.featured-review {
+        transform: none;
+      }
+
+      .social-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .info-grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .nav-group {
+        display: none;
+      }
+
+      .mobile-toggle {
+        display: inline-flex;
+      }
+
+      .pillars-row {
+        grid-template-columns: 1fr;
+      }
+
+      .enquiry-form {
+        grid-template-columns: 1fr;
+      }
+
+      .sticker-top-left,
+      .sticker-bottom-right {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand-link" data-route="home" aria-label="Korah’s Krumbs Home">
+        <img
+          src="logo.png"
+          alt="Korah’s Krumbs logo"
+          class="brand-logo-img"
+          onerror="this.style.display='none'"
+        />
+        <span class="brand-wordmark">Korah’s Krumbs</span>
+      </a>
+
+      <nav class="nav-group" aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="#home" class="nav-link active" data-route="home">Home</a></li>
+          <li><a href="#about" class="nav-link" data-route="about">About</a></li>
+          <li><a href="#products" class="nav-link" data-route="products">Products</a></li>
+          <li><a href="#recipes" class="nav-link" data-route="recipes">Platters &amp; Creations</a></li>
+          <li><a href="#contact" class="nav-link" data-route="contact">Contact</a></li>
+        </ul>
+        <div class="header-icons">
+          <a
+            href="https://www.instagram.com/korahs_krumbs/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="icon-btn"
+            aria-label="Korah’s Krumbs on Instagram"
+            title="@korahs_krumbs"
+          >IG</a>
+          <a
+            href="https://wa.me/27847751132"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="icon-btn"
+            aria-label="WhatsApp Korah’s Krumbs"
+            title="WhatsApp 084 775 1132"
+          >WA</a>
+          <a
+            href="#contact"
+            data-route="contact"
+            class="icon-btn"
+            aria-label="Enquire or Request Quote"
+            title="Enquire"
+          >&#9993;</a>
+        </div>
+      </nav>
+
+      <button
+        type="button"
+        class="mobile-toggle"
+        id="mobileMenuBtn"
+        aria-expanded="false"
+        aria-controls="mobileDrawer"
+        aria-label="Toggle navigation menu"
+      >&#9776;</button>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <ul class="mobile-nav-list">
+        <li><a href="#home" data-route="home">Home</a></li>
+        <li><a href="#about" data-route="about">About</a></li>
+        <li><a href="#products" data-route="products">Products</a></li>
+        <li><a href="#recipes" data-route="recipes">Platters &amp; Creations</a></li>
+        <li><a href="#contact" data-route="contact">Contact</a></li>
+      </ul>
+      <a href="#contact" data-route="contact" class="btn-pill btn-charcoal">Request a Quote</a>
+    </div>
+  </header>
+
+  <main id="appRoot">
+    <!-- HOME VIEW -->
+    <div id="view-home" class="page-view">
+      <!-- Hero -->
+      <section class="hero-section grid-surface">
+        <!-- Decorative SVG sticker 1 (top-left) -->
+        <svg class="sticker sticker-top-left" viewBox="0 0 100 100" aria-hidden="true">
+          <polygon
+            points="50,4 62,15 79,11 84,27 98,35 93,51 99,67 85,76 80,92 63,88 50,98 37,88 20,92 15,76 1,67 7,51 2,35 16,27 21,11 38,15"
+            fill="#F8DF8A"
+            stroke="#1F1D1E"
+            stroke-width="3"
+          />
+          <text x="50" y="54" text-anchor="middle" font-size="13" font-weight="800" fill="#1F1D1E">KK</text>
+        </svg>
+
+        <div class="container hero-grid">
+          <div class="media-frame">
+            <img
+              src="images01.jpg"
+              alt="Korah’s Krumbs cinnamon buns and baked treats"
+              onerror="handleMediaFallback(this, 'images01.jpg', 'Cinnamon Buns & Bakes', 'Box of 6 • From R70.00')"
+            />
+          </div>
+
+          <div class="hero-center">
+            <span class="hero-kicker">Krumbs you’ll keep kraving</span>
+            <h1 class="hero-title">Korah’s Krumbs</h1>
+            <p class="hero-sub">
+              Artisan bakes, boxes of cinnamon buns and brownies, cake trays, crepe cups, refreshers, milkshakes, custom cakes, and event platters in Johannesburg.
+            </p>
+            <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-top:4px;">
+              <a href="#products" data-route="products" class="btn-pill btn-charcoal">View Menu</a>
+              <a href="#contact" data-route="contact" class="btn-pill btn-butter">Request a Quote</a>
+            </div>
+          </div>
+
+          <div class="media-frame">
+            <img
+              src="images02.jpg"
+              alt="Korah’s Krumbs custom cakes and platters"
+              onerror="handleMediaFallback(this, 'images02.jpg', 'Cakes & Event Platters', 'Personalised Quotes')"
+            />
+          </div>
+        </div>
+
+        <!-- Decorative SVG sticker 2 (bottom-right) -->
+        <svg class="sticker sticker-bottom-right" viewBox="0 0 110 110" aria-hidden="true">
+          <polygon
+            points="55,5 69,16 87,12 92,30 107,39 101,56 107,73 92,82 87,99 69,95 55,106 41,95 23,99 18,82 3,73 9,56 3,39 18,30 23,12 41,16"
+            fill="#F6F1EE"
+            stroke="#1F1D1E"
+            stroke-width="3"
+          />
+          <text x="55" y="52" text-anchor="middle" font-size="11" font-weight="800" fill="#7A5C7A">@KORAH’S</text>
+          <text x="55" y="66" text-anchor="middle" font-size="11" font-weight="800" fill="#7A5C7A">KRUMBS</text>
+        </svg>
+      </section>
+
+      <!-- Marquee Ribbon -->
+      <div class="marquee-ribbon" aria-label="Highlights">
+        <div class="marquee-track">
+          <span>&#10022; KRUMBS YOU’LL KEEP KRAVING</span>
+          <span>&#10022; CINNAMON BUNS &amp; BROWNIES</span>
+          <span>&#10022; CAKE TRAYS &amp; CREPE CUPS</span>
+          <span>&#10022; REFRESHERS &amp; MILKSHAKES</span>
+          <span>&#10022; CUSTOM CAKES &amp; EVENT PLATTERS</span>
+          <span>&#10022; KRUMBS YOU’LL KEEP KRAVING</span>
+          <span>&#10022; CINNAMON BUNS &amp; BROWNIES</span>
+          <span>&#10022; CAKE TRAYS &amp; CREPE CUPS</span>
+          <span>&#10022; REFRESHERS &amp; MILKSHAKES</span>
+          <span>&#10022; CUSTOM CAKES &amp; EVENT PLATTERS</span>
+        </div>
+      </div>
+
+      <!-- Block 2: Shortcut / Core Offerings -->
+      <section class="split-section" id="shortcut">
+        <div class="split-left grid-surface">
+          <span class="section-eyebrow">Your Shortcut to Sweet Indulgence</span>
+          <p class="split-copy">
+            Order set-price boxes of cinnamon buns and brownies, cake trays for two, crepe cups with extras, cold refreshers, or milkshakes—or request a personalised quote for custom cakes and platters.
+          </p>
+          <a href="#products" data-route="products" class="btn-pill btn-charcoal">Explore Menu</a>
+        </div>
+
+        <div class="split-right-lilac">
+          <div class="featured-showcase-box">
+            <img
+              src="images03.jpg"
+              alt="Korah’s Krumbs signature treats and packaging"
+              onerror="handleMediaFallback(this, 'images03.jpg', 'Signature Boxes & Trays', 'Biscoff • Oreo • Red Velvet')"
+            />
+          </div>
+          <span class="brand-wordmark" style="font-size:1.85rem;">Korah’s Krumbs</span>
+        </div>
+      </section>
+
+      <!-- Block 3: Why Choose Us + Interactive Menu & Pricing -->
+      <section class="split-section" id="why-us">
+        <div class="split-left grid-surface">
+          <span class="section-eyebrow">Why Choose Korah’s Krumbs</span>
+          <div class="pillars-row">
+            <div class="pillar-card">
+              <span class="pillar-title">Trending Flavours</span>
+              <p class="pillar-desc">Biscoff, Oreo, Bueno, Ferrero Roche, S’mores &amp; fruit options.</p>
+            </div>
+            <div class="pillar-card">
+              <span class="pillar-title">Custom &amp; Platters</span>
+              <p class="pillar-desc">Bespoke cakes and mix-and-match sweet &amp; savoury platters.</p>
+            </div>
+            <div class="pillar-card">
+              <span class="pillar-title">Easy Enquiring</span>
+              <p class="pillar-desc">Order set treats or request quotes via WhatsApp &amp; email.</p>
+            </div>
+          </div>
+          <a href="#contact" data-route="contact" class="btn-pill btn-charcoal">Order / Enquire</a>
+        </div>
+
+        <div class="split-right-lilac">
+          <div class="menu-mini-board" aria-label="Menu Categories and Prices">
+            <div class="menu-mini-header">
+              <h2 class="menu-mini-title">Menu &amp; Pricing (ZAR)</h2>
+              <a href="#products" data-route="products" style="font-size:0.75rem; font-weight:700; text-decoration:underline;">Full Menu &rarr;</a>
+            </div>
+            <div class="category-tabs" id="homeMenuTabs" role="tablist">
+              <button type="button" class="tab-btn active" data-cat="cinnamon" role="tab" aria-selected="true">Cinnamon Buns (6)</button>
+              <button type="button" class="tab-btn" data-cat="brownies" role="tab" aria-selected="false">Brownies (9)</button>
+              <button type="button" class="tab-btn" data-cat="trays-cups" role="tab" aria-selected="false">Trays &amp; Cups</button>
+              <button type="button" class="tab-btn" data-cat="drinks" role="tab" aria-selected="false">Drinks</button>
+              <button type="button" class="tab-btn" data-cat="custom-platters" role="tab" aria-selected="false">Cakes &amp; Platters</button>
+            </div>
+            <ul class="price-list" id="homeMenuList"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Block 4: Platters & Creations Showcase -->
+      <section class="split-section" id="creations">
+        <div class="split-left grid-surface">
+          <span class="section-eyebrow">Custom Cakes &amp; Event Platters</span>
+          <p class="split-copy">
+            Have a celebration idea or gathering to host? Browse our platter categories and custom cake options—priced per design, flavour, size, and selected categories via personalised quote.
+          </p>
+          <a href="#contact" data-route="contact" class="btn-pill btn-charcoal">Request a Quote</a>
+        </div>
+
+        <div class="split-right-lilac">
+          <div class="carousel-box">
+            <div class="carousel-stage">
+              <button type="button" class="carousel-arrow" id="prevSlideBtn" aria-label="Previous creation">&larr;</button>
+              <div class="carousel-card" id="creationSlideCard">
+                <div class="carousel-media">
+                  <img
+                    id="slideImg"
+                    src="images04.jpg"
+                    alt="Korah’s Krumbs custom cake and platter showcase"
+                    onerror="handleMediaFallback(this, 'images04.jpg', 'Custom Cakes & Platters', 'Personalised Quote Required')"
+                  />
+                </div>
+                <div class="carousel-caption">
+                  <h3 id="slideTitle">Custom Cakes &amp; Bespoke Orders</h3>
+                  <p id="slideDesc">Heart-shaped cakes, celebration cakes, and cupcakes tailored to your design, flavour, and size.</p>
+                </div>
+              </div>
+              <button type="button" class="carousel-arrow" id="nextSlideBtn" aria-label="Next creation">&rarr;</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Block 5: Customer & Brand Notes Band -->
+      <section class="testimonials-band">
+        <div class="container">
+          <h2 class="band-heading">Sweet Words &amp; Brand Highlights</h2>
+          <div class="testimonials-grid">
+            <article class="review-card">
+              <p class="review-quote">
+                “Indulgent boxes of cinnamon buns and brownies alongside cake trays for two and crepe cups topped with chocolate or caramel sauce, whipped cream, and strawberry slices.”
+              </p>
+              <span class="review-author">Sweet Treats Menu</span>
+              <span class="review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            </article>
+
+            <article class="review-card featured-review">
+              <p class="review-quote">
+                “Mix-and-match platters across Meat Lovers (chicken, beef, or combination), Savoury Pastries, Baked Treats (sweet &amp; savoury mix), Sandwiches, and Grazing—quoted to fit your event.”
+              </p>
+              <span class="review-author">Event Platters</span>
+              <span class="review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            </article>
+
+            <article class="review-card">
+              <p class="review-quote">
+                “Pair your order with cold refreshers in watermelon, passion fruit, or lime, or medium/large milkshakes in strawberry, Oreo, and Biscoff &amp; caramel.”
+              </p>
+              <span class="review-author">Refreshers &amp; Milkshakes</span>
+              <span class="review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Block 6: Coral Social & Creations Band -->
+      <section class="coral-band">
+        <div class="container">
+          <h2 class="band-heading">Check Out Our Socials — @korahs_krumbs</h2>
+          <div class="social-grid">
+            <a href="https://www.instagram.com/korahs_krumbs/" target="_blank" rel="noopener noreferrer" class="social-tile">
+              <img src="images05.jpg" alt="Korah’s Krumbs Instagram creation 1" onerror="handleMediaFallback(this, 'images05.jpg', 'Cinnamon Buns', '@korahs_krumbs')" />
+            </a>
+            <a href="https://www.instagram.com/korahs_krumbs/" target="_blank" rel="noopener noreferrer" class="social-tile">
+              <img src="images06.jpg" alt="Korah’s Krumbs Instagram creation 2" onerror="handleMediaFallback(this, 'images06.jpg', 'Brownies Box', '@korahs_krumbs')" />
+            </a>
+            <a href="https://www.instagram.com/korahs_krumbs/" target="_blank" rel="noopener noreferrer" class="social-tile">
+              <img src="images07.jpg" alt="Korah’s Krumbs Instagram creation 3" onerror="handleMediaFallback(this, 'images07.jpg', 'Custom Cakes', '@korahs_krumbs')" />
+            </a>
+            <a href="https://www.instagram.com/korahs_krumbs/" target="_blank" rel="noopener noreferrer" class="social-tile">
+              <img src="images08.jpg" alt="Korah’s Krumbs Instagram creation 4" onerror="handleMediaFallback(this, 'images08.jpg', 'Event Platters', '@korahs_krumbs')" />
+            </a>
+          </div>
+          <div class="social-cta-wrap">
+            <a href="https://www.instagram.com/korahs_krumbs/" target="_blank" rel="noopener noreferrer" class="btn-pill btn-charcoal">
+              Follow @korahs_krumbs
+            </a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ABOUT VIEW -->
+    <div id="view-about" class="page-view" hidden>
+      <section class="subpage-hero grid-surface">
+        <div class="container">
+          <span class="section-eyebrow">About Korah’s Krumbs</span>
+          <h1 class="subpage-title">Krumbs you’ll keep kraving</h1>
+          <p class="split-copy" style="max-width:640px;">
+            Operating in the artisan baking, dessert creation, beverage, and event catering / platters space in Johannesburg, South Africa.
+          </p>
+        </div>
+      </section>
+      <section class="subpage-body">
+        <div class="container info-grid-2">
+          <div class="surface-card">
+            <h3>What We Do</h3>
+            <p class="review-quote">
+              Korah’s Krumbs creates made-to-order sweet boxes, cake trays, crepe cups, cold refreshers, milkshakes, bespoke celebration cakes, and mix-and-match event platters—complemented by order packing, deliveries, custom cakes, and bake sales on @korahs_krumbs.
+            </p>
+          </div>
+          <div class="surface-card">
+            <h3>Details To Be Confirmed</h3>
+            <p class="review-quote">
+              Full brand story, mission, vision, core values, exact Johannesburg suburb/collection address, operating hours, delivery vs. collection terms, turnaround times, and dietary/allergen notes are to be confirmed with the business owner before final lock-in.
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- PRODUCTS VIEW -->
+    <div id="view-products" class="page-view" hidden>
+      <section class="subpage-hero grid-surface">
+        <div class="container">
+          <span class="section-eyebrow">Full Menu &amp; Pricing (ZAR)</span>
+          <h1 class="subpage-title">Treats, Drinks &amp; Custom Orders</h1>
+          <p class="split-copy" style="max-width:640px;">
+            Set-price items are listed below alongside quote-based custom cakes and event platters. Reach out via WhatsApp (084 775 1132) or email (korahskrumbs@gmail.com) to order or request a quote.
+          </p>
+        </div>
+      </section>
+      <section class="subpage-body">
+        <div class="container info-grid-2">
+          <div class="surface-card">
+            <h3>Cinnamon Buns (Box of 6)</h3>
+            <ul class="price-list">
+              <li class="price-row"><span class="price-item-name">Regular</span><span class="price-val">R70.00</span></li>
+              <li class="price-row"><span class="price-item-name">Oreo</span><span class="price-val">R80.00</span></li>
+              <li class="price-row"><span class="price-item-name">S’mores</span><span class="price-val">R85.00</span></li>
+              <li class="price-row"><span class="price-item-name">Biscoff</span><span class="price-val">R90.00</span></li>
+              <li class="price-row"><span class="price-item-name">Blueberry</span><span class="price-val">R90.00</span></li>
+              <li class="price-row"><span class="price-item-name">Strawberry</span><span class="price-val">R90.00</span></li>
+              <li class="price-row"><span class="price-item-name">Pecan</span><span class="price-val">R95.00</span></li>
+            </ul>
+          </div>
+
+          <div class="surface-card">
+            <h3>Brownies (Box of 9)</h3>
+            <ul class="price-list">
+              <li class="price-row"><span class="price-item-name">Regular</span><span class="price-val">R120.00</span></li>
+              <li class="price-row"><span class="price-item-name">Oreo</span><span class="price-val">R130.00</span></li>
+              <li class="price-row"><span class="price-item-name">Bueno</span><span class="price-val">R150.00</span></li>
+              <li class="price-row"><span class="price-item-name">Biscoff and Caramel</span><span class="price-val">R150.00</span></li>
+              <li class="price-row"><span class="price-item-name">Ferrero Roche</span><span class="price-val">R200.00</span></li>
+            </ul>
+          </div>
+
+          <div class="surface-card">
+            <h3>Cake Trays (Priced for 2) &amp; Crepe Cups</h3>
+            <ul class="price-list">
+              <li class="price-row"><span class="price-item-name">Red Velvet Cake Tray (for 2)</span><span class="price-val">R90.00</span></li>
+              <li class="price-row"><span class="price-item-name">Oreo Cake Tray (for 2)</span><span class="price-val">R100.00</span></li>
+              <li class="price-row"><span class="price-item-name">Biscoff Cake Tray (for 2)</span><span class="price-val">R110.00</span></li>
+              <li class="price-row"><span class="price-item-name">Crepe Cup — Chocolate or Caramel Sauce</span><span class="price-val">R30.00</span></li>
+              <li class="price-row"><span class="price-item-name">Extra: Whipped Cream / Strawberry Slices</span><span class="price-val">R5.00 / R10.00</span></li>
+            </ul>
+          </div>
+
+          <div class="surface-card">
+            <h3>Beverages — Refreshers &amp; Milkshakes</h3>
+            <ul class="price-list">
+              <li class="price-row"><span class="price-item-name">Refreshers: Watermelon, Passion Fruit, Lime</span><span class="price-val">R30.00</span></li>
+              <li class="price-row"><span class="price-item-name">Strawberry Milkshake (M / L)</span><span class="price-val">R45.00 / R55.00</span></li>
+              <li class="price-row"><span class="price-item-name">Oreo Milkshake (M / L)</span><span class="price-val">R50.00 / R60.00</span></li>
+              <li class="price-row"><span class="price-item-name">Biscoff and Caramel Milkshake (M / L)</span><span class="price-val">R55.00 / R70.00</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- PLATTERS & CREATIONS VIEW -->
+    <div id="view-recipes" class="page-view" hidden>
+      <section class="subpage-hero grid-surface">
+        <div class="container">
+          <span class="section-eyebrow">Quote-Based Services</span>
+          <h1 class="subpage-title">Custom Cakes &amp; Event Platters</h1>
+          <p class="split-copy" style="max-width:640px;">
+            Tailored for celebrations, gatherings, and events in Johannesburg. Pricing varies by design, flavour, size, platter size, and selected categories.
+          </p>
+        </div>
+      </section>
+      <section class="subpage-body">
+        <div class="container info-grid-2">
+          <div class="surface-card">
+            <h3>Custom Cakes &amp; Bespoke Orders</h3>
+            <p class="review-quote" style="margin-bottom:14px;">
+              Request custom-designed cakes and bespoke treats—such as heart-shaped cakes, celebration cakes, and cupcakes. Pricing depends on design, flavour, and size and requires a personalised quote.
+            </p>
+            <a href="#contact" data-route="contact" class="btn-pill btn-plum">Request a Personalised Quote</a>
+          </div>
+          <div class="surface-card">
+            <h3>Event Platter Categories</h3>
+            <ul class="price-list" style="margin-bottom:14px;">
+              <li class="price-row"><span class="price-item-name">Meat Lovers</span><span class="price-val">Chicken, beef, or combo</span></li>
+              <li class="price-row"><span class="price-item-name">Savoury Pastries</span><span class="price-val">Quote by size</span></li>
+              <li class="price-row"><span class="price-item-name">Baked Treats</span><span class="price-val">Sweet &amp; savoury mix</span></li>
+              <li class="price-row"><span class="price-item-name">Sandwiches</span><span class="price-val">Quote by size</span></li>
+              <li class="price-row"><span class="price-item-name">Grazing</span><span class="price-val">Cheeses, meats, fruits, crackers &amp; more</span></li>
+            </ul>
+            <a href="#contact" data-route="contact" class="btn-pill btn-charcoal">Build a Platter Enquiry</a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- CONTACT VIEW -->
+    <div id="view-contact" class="page-view" hidden>
+      <section class="subpage-hero grid-surface">
+        <div class="container">
+          <span class="section-eyebrow">Get In Touch</span>
+          <h1 class="subpage-title">Order or Request a Quote</h1>
+          <p class="split-copy" style="max-width:640px;">
+            Johannesburg, South Africa &bull; WhatsApp / Phone: <a href="tel:0847751132" style="font-weight:700; text-decoration:underline;">084 775 1132</a> &bull; Email: <a href="mailto:korahskrumbs@gmail.com" style="font-weight:700; text-decoration:underline;">korahskrumbs@gmail.com</a> &bull; Instagram: <a href="https://www.instagram.com/korahs_krumbs/" target="_blank" rel="noopener noreferrer" style="font-weight:700; text-decoration:underline;">@korahs_krumbs</a>
+          </p>
+        </div>
+      </section>
+      <section class="subpage-body">
+        <div class="container info-grid-2">
+          <div class="surface-card">
+            <h3>Enquiry &amp; Quote Form</h3>
+            <form id="quoteForm" class="enquiry-form" novalidate>
+              <div class="form-field">
+                <label for="qName">Your Name *</label>
+                <input type="text" id="qName" name="name" required placeholder="Full name" />
+              </div>
+              <div class="form-field">
+                <label for="qEmail">Email Address *</label>
+                <input type="email" id="qEmail" name="email" required placeholder="you@example.com" />
+              </div>
+              <div class="form-field">
+                <label for="qPhone">Phone / WhatsApp</label>
+                <input type="tel" id="qPhone" name="phone" placeholder="084 775 1132" />
+              </div>
+              <div class="form-field">
+                <label for="qType">Order / Enquiry Type</label>
+                <select id="qType" name="type">
+                  <option value="Set Menu Order">Set Menu Order (Buns, Brownies, Trays, Cups, Drinks)</option>
+                  <option value="Custom Cake / Order">Custom Cake or Bespoke Order (Quote)</option>
+                  <option value="Event Platter">Event Platter (Quote)</option>
+                  <option value="General Enquiry">General Enquiry</option>
+                </select>
+              </div>
+              <div class="form-field full">
+                <label for="qMessage">Details, Flavours, Platter Categories or Date *</label>
+                <textarea id="qMessage" name="message" rows="4" required placeholder="Tell us what treats, flavours, platter categories (Meat Lovers, Savoury Pastries, Baked Treats, Sandwiches, Grazing), or custom cake ideas you have in mind..."></textarea>
+              </div>
+              <div class="form-field full" style="display:flex; flex-wrap:wrap; gap:12px; align-items:center;">
+                <button type="submit" class="btn-pill btn-plum">Prepare Enquiry Summary</button>
+                <a href="https://wa.me/27847751132" target="_blank" rel="noopener noreferrer" class="btn-pill btn-charcoal">Chat on WhatsApp</a>
+                <div id="quoteFormStatus" class="form-status" role="status" aria-live="polite"></div>
+              </div>
+            </form>
+          </div>
+
+          <div class="surface-card">
+            <h3>Contact Channels &amp; Notes</h3>
+            <ul class="price-list" style="margin-bottom:16px;">
+              <li class="price-row"><span class="price-item-name">WhatsApp / Phone</span><span class="price-val">084 775 1132</span></li>
+              <li class="price-row"><span class="price-item-name">Email</span><span class="price-val">korahskrumbs@gmail.com</span></li>
+              <li class="price-row"><span class="price-item-name">Instagram</span><span class="price-val">@korahs_krumbs</span></li>
+              <li class="price-row"><span class="price-item-name">Region</span><span class="price-val">Johannesburg, ZA</span></li>
+            </ul>
+            <p class="review-quote">
+              Exact collection/kitchen address, operating hours, delivery suburbs, and lead times are to be confirmed. Submitting the form prepares your enquiry details locally—connect a backend endpoint or send directly via WhatsApp or email to dispatch.
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#home" data-route="home" class="brand-wordmark" style="font-size:2rem;">Korah’s Krumbs</a>
+          <p class="split-copy" style="margin-top:8px; font-size:0.82rem;">
+            Krumbs you’ll keep kraving &bull; Johannesburg, South Africa<br />
+            WhatsApp: 084 775 1132 &bull; korahskrumbs@gmail.com
+          </p>
+          <div class="footer-socials">
+            <a href="https://www.instagram.com/korahs_krumbs/" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="Instagram @korahs_krumbs">IG</a>
+            <a href="https://wa.me/27847751132" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="WhatsApp 084 775 1132">WA</a>
+            <a href="mailto:korahskrumbs@gmail.com" class="icon-btn" aria-label="Email Korah’s Krumbs">&#9993;</a>
+          </div>
+        </div>
+
+        <ul class="footer-nav-list">
+          <li><a href="#home" data-route="home">Home</a></li>
+          <li><a href="#about" data-route="about">About</a></li>
+          <li><a href="#products" data-route="products">Products</a></li>
+          <li><a href="#recipes" data-route="recipes">Platters &amp; Creations</a></li>
+          <li><a href="#contact" data-route="contact">Contact</a></li>
+        </ul>
+
+        <form class="newsletter-box" id="newsletterForm" novalidate>
+          <label for="nlName" class="newsletter-label">Join Our Sweet Updates</label>
+          <input type="text" id="nlName" class="newsletter-input" placeholder="NAME" required />
+          <input type="email" id="nlEmail" class="newsletter-input" placeholder="EMAIL" required />
+          <button type="submit" class="btn-pill btn-charcoal" style="align-self:flex-start;">Join The Sweetness</button>
+          <div id="nlStatus" class="form-status" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+
+      <div class="footer-bottom-bar">
+        <span>&copy; <span id="yearSpan">2026</span> Korah’s Krumbs (@korahs_krumbs). All rights reserved.</span>
+        <a
+          href="https://palexdigital.pages.dev/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="palex-credit"
+        >Developed By paléXdigital</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const MENU_DATA = {
+        cinnamon: [
+          { name: "Regular Cinnamon Buns (Box of 6)", price: "R70.00" },
+          { name: "Oreo Cinnamon Buns (Box of 6)", price: "R80.00" },
+          { name: "S’mores Cinnamon Buns (Box of 6)", price: "R85.00" },
+          { name: "Biscoff Cinnamon Buns (Box of 6)", price: "R90.00" },
+          { name: "Blueberry Cinnamon Buns (Box of 6)", price: "R90.00" },
+          { name: "Strawberry Cinnamon Buns (Box of 6)", price: "R90.00" },
+          { name: "Pecan Cinnamon Buns (Box of 6)", price: "R95.00" }
+        ],
+        brownies: [
+          { name: "Regular Brownies (Box of 9)", price: "R120.00" },
+          { name: "Oreo Brownies (Box of 9)", price: "R130.00" },
+          { name: "Bueno Brownies (Box of 9)", price: "R150.00" },
+          { name: "Biscoff and Caramel Brownies (Box of 9)", price: "R150.00" },
+          { name: "Ferrero Roche Brownies (Box of 9)", price: "R200.00" }
+        ],
+        "trays-cups": [
+          { name: "Red Velvet Cake Tray (Priced for 2)", price: "R90.00" },
+          { name: "Oreo Cake Tray (Priced for 2)", price: "R100.00" },
+          { name: "Biscoff Cake Tray (Priced for 2)", price: "R110.00" },
+          { name: "Crepe Cup — Chocolate or Caramel Sauce", price: "R30.00" },
+          { name: "Extras: Whipped Cream / Strawberry Slices", price: "R5.00 / R10.00" }
+        ],
+        drinks: [
+          { name: "Refresher — Watermelon, Passion Fruit, or Lime", price: "R30.00" },
+          { name: "Strawberry Milkshake (M / L)", price: "R45.00 / R55.00" },
+          { name: "Oreo Milkshake (M / L)", price: "R50.00 / R60.00" },
+          { name: "Biscoff and Caramel Milkshake (M / L)", price: "R55.00 / R70.00" }
+        ],
+        "custom-platters": [
+          { name: "Custom Cakes & Bespoke Orders", note: "Heart-shaped cakes, celebration cakes, cupcakes", price: "Quote" },
+          { name: "Event Platters — Mix & Match", note: "Meat Lovers, Savoury Pastries, Baked Treats, Sandwiches, Grazing", price: "Quote" }
+        ]
+      };
+
+      const CREATIONS = [
+        {
+          img: "images04.jpg",
+          title: "Custom Cakes & Bespoke Orders",
+          desc: "Heart-shaped cakes, celebration cakes, and cupcakes tailored to your design, flavour, and size—priced via personalised quote."
+        },
+        {
+          img: "images09.jpg",
+          title: "Mix-and-Match Event Platters",
+          desc: "Meat Lovers (chicken, beef, or combination), Savoury Pastries, Baked Treats (sweet & savoury mix), Sandwiches, and Grazing."
+        },
+        {
+          img: "images10.jpg",
+          title: "Boxes, Cake Trays & Crepe Cups",
+          desc: "Boxes of 6 cinnamon buns and 9 brownies, cake trays for 2, and crepe cups with chocolate or caramel sauce and extras."
+        }
+      ];
+
+      // Media graceful fallback handler
+      window.handleMediaFallback = function (imgEl, filename, title, subtitle) {
+        if (!imgEl || imgEl.dataset.fallbackApplied) return;
+        imgEl.dataset.fallbackApplied = "1";
+        imgEl.style.display = "none";
+        const parent = imgEl.parentElement;
+        if (!parent) return;
+        const box = document.createElement("div");
+        box.className = "media-placeholder";
+        box.innerHTML =
+          '<span class="media-placeholder-badge">' + filename + '</span>' +
+          '<span class="media-placeholder-title">' + title + '</span>' +
+          '<span class="media-placeholder-sub">' + subtitle + '</span>';
+        parent.appendChild(box);
+      };
+
+      // Home menu tabs
+      const tabs = document.querySelectorAll("#homeMenuTabs .tab-btn");
+      const menuList = document.getElementById("homeMenuList");
+
+      function renderMenuTab(catKey) {
+        const items = MENU_DATA[catKey] || MENU_DATA.cinnamon;
+        menuList.innerHTML = items.map(function (item) {
+          return (
+            '<li class="price-row">' +
+              '<div>' +
+                '<span class="price-item-name">' + item.name + '</span>' +
+                (item.note ? '<span class="price-item-note">' + item.note + '</span>' : '') +
+              '</div>' +
+              '<span class="price-val">' + item.price + '</span>' +
+            '</li>'
+          );
+        }).join("");
+      }
+
+      tabs.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          tabs.forEach(function (b) {
+            b.classList.remove("active");
+            b.setAttribute("aria-selected", "false");
+          });
+          btn.classList.add("active");
+          btn.setAttribute("aria-selected", "true");
+          renderMenuTab(btn.dataset.cat);
+        });
+      });
+      renderMenuTab("cinnamon");
+
+      // Carousel logic
+      let slideIdx = 0;
+      const slideImg = document.getElementById("slideImg");
+      const slideTitle = document.getElementById("slideTitle");
+      const slideDesc = document.getElementById("slideDesc");
+
+      function showSlide(nextIdx) {
+        slideIdx = (nextIdx + CREATIONS.length) % CREATIONS.length;
+        const item = CREATIONS[slideIdx];
+        slideTitle.textContent = item.title;
+        slideDesc.textContent = item.desc;
+
+        // Reset or replace placeholder cleanly
+        const mediaWrap = slideImg.parentElement;
+        const oldPlaceholder = mediaWrap.querySelector(".media-placeholder");
+        if (oldPlaceholder) oldPlaceholder.remove();
+        slideImg.style.display = "block";
+        delete slideImg.dataset.fallbackApplied;
+        slideImg.alt = item.title;
+        slideImg.src = item.img;
+      }
+
+      document.getElementById("prevSlideBtn").addEventListener("click", function () {
+        showSlide(slideIdx - 1);
+      });
+      document.getElementById("nextSlideBtn").addEventListener("click", function () {
+        showSlide(slideIdx + 1);
+      });
+
+      // Hash routing across views
+      const VALID_ROUTES = ["home", "about", "products", "recipes", "contact"];
+      const views = document.querySelectorAll(".page-view");
+      const navLinks = document.querySelectorAll(".nav-link");
+      const drawer = document.getElementById("mobileDrawer");
+      const mobileBtn = document.getElementById("mobileMenuBtn");
+
+      function navigateTo(route) {
+        const clean = VALID_ROUTES.includes(route) ? route : "home";
+        views.forEach(function (v) {
+          v.hidden = (v.id !== "view-" + clean);
+        });
+        navLinks.forEach(function (link) {
+          link.classList.toggle("active", link.dataset.route === clean);
+        });
+        if (window.location.hash !== "#" + clean) {
+          history.pushState({ route: clean }, "", "#" + clean);
+        }
+        drawer.classList.remove("open");
+        mobileBtn.setAttribute("aria-expanded", "false");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      document.addEventListener("click", function (e) {
+        const routeTrigger = e.target.closest("[data-route]");
+        if (routeTrigger) {
+          e.preventDefault();
+          navigateTo(routeTrigger.dataset.route);
+        }
+      });
+
+      window.addEventListener("popstate", function () {
+        const hashRoute = window.location.hash.replace(/^#/, "");
+        navigateTo(hashRoute || "home");
+      });
+
+      const initialHash = window.location.hash.replace(/^#/, "");
+      if (VALID_ROUTES.includes(initialHash) && initialHash !== "home") {
+        navigateTo(initialHash);
+      }
+
+      // Mobile menu
+      mobileBtn.addEventListener("click", function () {
+        const isOpen = drawer.classList.toggle("open");
+        mobileBtn.setAttribute("aria-expanded", String(isOpen));
+      });
+
+      // Quote / Enquiry form validation
+      const quoteForm = document.getElementById("quoteForm");
+      const quoteStatus = document.getElementById("quoteFormStatus");
+
+      quoteForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        const name = document.getElementById("qName").value.trim();
+        const email = document.getElementById("qEmail").value.trim();
+        const type = document.getElementById("qType").value;
+        const message = document.getElementById("qMessage").value.trim();
+        const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+        if (!name || !email || !message) {
+          quoteStatus.className = "form-status error";
+          quoteStatus.textContent = "Please fill in your name, email address, and enquiry details.";
+          return;
+        }
+        if (!emailValid) {
+          quoteStatus.className = "form-status error";
+          quoteStatus.textContent = "Please enter a valid email address.";
+          return;
+        }
+
+        quoteStatus.className = "form-status success";
+        quoteStatus.textContent =
+          "Enquiry prepared for " + name + " (" + type + "). Send directly to korahskrumbs@gmail.com or WhatsApp 084 775 1132 (backend submission endpoint to be connected).";
+      });
+
+      // Footer form validation
+      const nlForm = document.getElementById("newsletterForm");
+      const nlStatus = document.getElementById("nlStatus");
+
+      nlForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        const name = document.getElementById("nlName").value.trim();
+        const email = document.getElementById("nlEmail").value.trim();
+        if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          nlStatus.className = "form-status error";
+          nlStatus.textContent = "Please enter a valid name and email address.";
+          return;
+        }
+        nlStatus.className = "form-status success";
+        nlStatus.textContent = "Thanks, " + name + "! Connect a newsletter service to store signups.";
+        nlForm.reset();
+      });
+
+      document.getElementById("yearSpan").textContent = String(new Date().getFullYear());
+    })();
+  </script>
+</body>
+</html>
